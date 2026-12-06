@@ -15,6 +15,7 @@ Sampras lives in your menu bar and gives you at-a-glance visibility into whether
 - **Failure detection** — when a server exits unexpectedly, Sampras captures the exit code and the last 20 lines of its log, displays them in an alert, and marks the port as failed in the menu
 - **Log access** — open the log file for any running server directly from the menu
 - **Open in browser** — a submenu lists all active apps (frontend and backend) so you can open any of them in your default browser
+- **Restart Sampras** — restart the app itself from the menu without quitting
 - **Auto-start on login** — optional launch agent can be installed to auto-start the everything-app backend at login
 
 The monitored ports and discovery logic can be tailored to track any apps running on those ports — making Sampras adaptable to your own local development setup.
