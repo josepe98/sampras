@@ -17,7 +17,7 @@ Sampras lives in your menu bar and gives you at-a-glance visibility into whether
 - **Log access** — open the log file for any running server directly from the menu
 - **Open in browser** — a submenu lists all active apps (frontend and backend) so you can open any of them in your default browser
 - **Restart Sampras** — restart the app itself from the menu without quitting
-- **Auto-start on login** — optional launch agent can be installed to auto-start the everything-app backend at login
+- **Auto-start on login** — optional launch agent (`scripts/com.erikjosephson.sampras.plist`) starts Sampras itself at login; edit its `ProgramArguments` path to match where your `Sampras.app` is installed before loading it
 
 The monitored ports and discovery logic can be tailored to track any apps running on those ports — making Sampras adaptable to your own local development setup.
 
@@ -52,7 +52,7 @@ Apps started from a `command` can be stopped from the **Stop App** submenu. laun
 ## Requirements
 
 - **Building**: Xcode 16.0+, Swift 6.0
-- **Runtime**: macOS 14 (Sonnet) or later
+- **Runtime**: macOS 14 (Sonoma) or later
 - **Backend apps**: Python project with a `venv` containing `uvicorn`
 - **Frontend apps**: Node project with a `frontend/package.json` and `npm run dev` support
 
