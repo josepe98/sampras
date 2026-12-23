@@ -4,12 +4,13 @@ import SwiftUI
 struct SamprasApp: App {
     @State private var monitor = StatusMonitor()
     @State private var manager = ProcessManager()
+    @State private var apps = LocalAppStore()
 
     @State private var aboutWindow: NSWindow?
 
     var body: some Scene {
         MenuBarExtra {
-            MenuContent(monitor: monitor, manager: manager, onAbout: showAbout)
+            MenuContent(monitor: monitor, manager: manager, apps: apps, onAbout: showAbout)
         } label: {
             Image(systemName: statusIcon)
                 .symbolRenderingMode(.monochrome)
