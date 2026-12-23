@@ -17,7 +17,7 @@ struct AboutView: View {
                 .font(.title2)
                 .fontWeight(.bold)
 
-            Text("Version 1.15")
+            Text("Version 1.16")
                 .foregroundStyle(.secondary)
                 .font(.subheadline)
 
