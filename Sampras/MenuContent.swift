@@ -6,9 +6,41 @@ enum PortType { case backend, frontend }
 struct MenuContent: View {
     var monitor: StatusMonitor
     var manager: ProcessManager
+    var apps: LocalAppStore
     var onAbout: () -> Void
 
     var body: some View {
+        // ── Apps (from ~/.config/sampras/apps.json) ────────────────────────
+        if let error = apps.configError {
+            Text("apps.json: \(error)")
+        }
+        ForEach(apps.apps) { app in
+            if let problem = app.configProblem {
+                Text("\(app.name): \(problem)")
+            } else {
+                Button {
+                    apps.open(app)
+                } label: {
+                    Label {
+                        Text(apps.starting.contains(app.name) ? "\(app.name)  starting…" : app.name)
+                    } icon: {
+                        Image(nsImage: dotImage(appDotColor(app)))
+                    }
+                }
+            }
+        }
+        let stoppable = apps.apps.filter { !$0.isLaunchdManaged && apps.running.contains($0.name) }
+        if !stoppable.isEmpty {
+            Menu("Stop App") {
+                ForEach(stoppable) { app in
+                    Button(app.name) { apps.stop(app) }
+                }
+            }
+        }
+        Button("Edit Apps…") { apps.editConfig() }
+
+        Divider()
+
         // ── Backend ports ──────────────────────────────────────────────────
         ForEach(monitor.backendPorts) { port in
             portMenu(port, type: .backend)
@@ -110,6 +142,11 @@ struct MenuContent: View {
                 Image(nsImage: dotImage(dotColor(running: port.isRunning, failed: failure != nil)))
             }
         }
+    }
+
+    private func appDotColor(_ app: LocalApp) -> NSColor {
+        if apps.starting.contains(app.name) { return .systemYellow }
+        return apps.running.contains(app.name) ? .systemGreen : .systemGray
     }
 
     private func dotColor(running: Bool, failed: Bool) -> NSColor {

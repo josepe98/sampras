@@ -10,6 +10,7 @@
 		094A39C1BA6A063DE46AFD01 /* MenuContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 744D1282D3BAB2D74C3B7BF9 /* MenuContent.swift */; };
 		1DE7E7EA7E16F10A3FE62587 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7247E8516ECACDD820B37A1 /* AboutView.swift */; };
 		3D2D8E63EBEBE3E54655E105 /* sampras_logo.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 6DAC2C3372BC37A88E2C16D4 /* sampras_logo.jpg */; };
+		42D409901866A504085F481A /* LocalApps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0044DE2B8D3B370D7D22C8D7 /* LocalApps.swift */; };
 		4AC7D69371F2201ECEEEB29F /* StatusMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B464BDA1D2D97BDCEE069390 /* StatusMonitor.swift */; };
 		5996520AC5419EB185869A2E /* ProcessManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 317DD731159A6CB3100120BD /* ProcessManager.swift */; };
 		BCA5A72863293BFD28F06370 /* SamprasApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F012D317B50D5E8F434E8540 /* SamprasApp.swift */; };
@@ -18,6 +19,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0044DE2B8D3B370D7D22C8D7 /* LocalApps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalApps.swift; sourceTree = "<group>"; };
 		317DD731159A6CB3100120BD /* ProcessManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessManager.swift; sourceTree = "<group>"; };
 		6DAC2C3372BC37A88E2C16D4 /* sampras_logo.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = sampras_logo.jpg; sourceTree = "<group>"; };
 		744D1282D3BAB2D74C3B7BF9 /* MenuContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContent.swift; sourceTree = "<group>"; };
@@ -53,6 +55,7 @@
 				C7247E8516ECACDD820B37A1 /* AboutView.swift */,
 				B2BE3EA6044550599843CE1E /* AppDiscovery.swift */,
 				FCA209C0E0A702572D33845D /* Info.plist */,
+				0044DE2B8D3B370D7D22C8D7 /* LocalApps.swift */,
 				744D1282D3BAB2D74C3B7BF9 /* MenuContent.swift */,
 				317DD731159A6CB3100120BD /* ProcessManager.swift */,
 				B82C1D1F1E10FEF1A99D3B6F /* sampras_logo_dark.png */,
@@ -136,6 +139,7 @@
 			files = (
 				1DE7E7EA7E16F10A3FE62587 /* AboutView.swift in Sources */,
 				D059896F9C047EABEC50AFDA /* AppDiscovery.swift in Sources */,
+				42D409901866A504085F481A /* LocalApps.swift in Sources */,
 				094A39C1BA6A063DE46AFD01 /* MenuContent.swift in Sources */,
 				5996520AC5419EB185869A2E /* ProcessManager.swift in Sources */,
 				BCA5A72863293BFD28F06370 /* SamprasApp.swift in Sources */,

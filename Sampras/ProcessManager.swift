@@ -178,7 +178,7 @@ class ProcessManager {
     /// Directory containing `npm` and `node`, resolved once per launch. Asks the
     /// user's interactive login shell first (so it honours nvm's default), then
     /// falls back to well-known install locations.
-    private static let nodeBinDir: String? = {
+    static let nodeBinDir: String? = {
         let fm = FileManager.default
 
         let shell = Process()

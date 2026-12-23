@@ -8,6 +8,7 @@ Sampras lives in your menu bar and gives you at-a-glance visibility into whether
 
 ### Features
 
+- **Apps menu** — one click opens a local app in your browser, starting it first if it is not running (see [Apps menu](#apps-menu))
 - **Live port monitoring** — watches backend ports (8000–8005) and frontend ports (5173–5178), plus port 8080, and updates the menu bar icon to reflect the current state
 - **Process identification** — detects which project is running on each port and displays its name in the menu
 - **One-click start/stop/restart** — start, stop, or restart a server by selecting it from a discovered list of local projects
@@ -19,6 +20,34 @@ Sampras lives in your menu bar and gives you at-a-glance visibility into whether
 - **Auto-start on login** — optional launch agent can be installed to auto-start the everything-app backend at login
 
 The monitored ports and discovery logic can be tailored to track any apps running on those ports — making Sampras adaptable to your own local development setup.
+
+## Apps menu
+
+The top of the menu lists the apps named in `~/.config/sampras/apps.json`. Clicking one opens its URL; if nothing is listening on that URL's port, Sampras starts the app, waits for the port (up to 45 seconds), then opens it. Choose **Edit Apps…** to create or edit the file; changes are picked up within a few seconds.
+
+```json
+{
+  "apps": [
+    {
+      "name": "my-launchd-app",
+      "url": "http://localhost:8001",
+      "launchd": ["com.example.my-launchd-app"]
+    },
+    {
+      "name": "my-vite-app",
+      "url": "http://localhost:5183",
+      "dir": "~/my-vite-app",
+      "command": "npm run dev"
+    }
+  ]
+}
+```
+
+- `name`, `url` — required. The URL must include the port; that is the port Sampras watches.
+- `launchd` — launchd job labels to `kickstart` when the app is down.
+- `command` / `dir` — shell command and working directory used when `launchd` is absent. Output goes to `/tmp/sampras-<name>.log`.
+
+Apps started from a `command` can be stopped from the **Stop App** submenu. launchd-managed apps are not offered there, since `KeepAlive` would restart them. If a start fails or times out, Sampras shows an alert with the reason and the last log lines.
 
 ## Requirements
 
